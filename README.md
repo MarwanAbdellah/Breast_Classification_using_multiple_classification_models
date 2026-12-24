@@ -7,7 +7,7 @@
 [![Plotly](https://img.shields.io/badge/Plotly-purple.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Breast Cancer Classification using Multiple Classification Models** is a machine learning project that predicts whether a breast tumor is **malignant** or **benign** using seven classification models - Logistic Regression, Support Vector Classifier, Random Forest, XGBoost, Decision Tree, Gaussian Naive Bayes, and K-Nearest Neighbors. It covers full data preprocessing, exploratory data analysis, model comparison, and joblib-based model persistence, reaching an accuracy of **98%** on the test set.
+**Breast Cancer Classification using Multiple Classification Models** is a machine learning project that predicts whether a breast tumor is **malignant** or **benign** using seven classification models - Logistic Regression, Support Vector Classifier, Random Forest, XGBoost, Decision Tree, Gaussian Naive Bayes, and K-Nearest Neighbors. It covers full data preprocessing, exploratory data analysis, model comparison, and joblib-based model persistence, where the best model, Logistic Regression, reaches **97.5% accuracy** and finds **96% of malignant tumors** in repeated cross-validation.
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### 📊 4. Performance Evaluation
 - Metrics via accuracy score, confusion matrix, and classification report.
-- Best run reaches **98%** test accuracy (macro avg 0.98 for both classes).
+- Repeated 5-fold cross-validation (25 runs), so the scores don't depend on one lucky split.
 
 ### 📦 5. Model Persistence
 - Trained models saved with **joblib** for later reuse.
@@ -78,15 +78,33 @@ cd Breast_Classification_using_multiple_classification_models
 
 ### 2. Install Dependencies
 ```bash
-pip install numpy pandas matplotlib seaborn scikit-learn plotly joblib xgboost
+pip install numpy pandas matplotlib seaborn scikit-learn plotly joblib xgboost imbalanced-learn
 ```
 
 ### 3. Run the Notebooks
 ```bash
 jupyter notebook breast-cancer-classification.ipynb        # Logistic Regression, 97% accuracy
-jupyter notebook breast-cancer-classification-98.ipynb     # All models compared, 98% accuracy
+jupyter notebook breast-cancer-classification-98.ipynb     # All models compared, with cross-validation
 ```
 Run the cells sequentially to preprocess the data, train each model, and evaluate the results.
+
+---
+
+## 📏 Results
+
+Repeated 5-fold cross-validation on all 569 rows (5 repeats). Balancing and scaling are fitted again inside each training fold. The ± value is the spread between the 25 runs.
+
+| Model | Accuracy | Malignant recall | Malignant precision |
+|---|---|---|---|
+| **Logistic Regression** | **0.975 ± 0.011** | **0.961 ± 0.025** | 0.973 |
+| SVC | 0.972 ± 0.014 | 0.960 ± 0.028 | 0.964 |
+| K-Nearest Neighbors | 0.962 ± 0.012 | 0.946 ± 0.029 | 0.953 |
+| XGBoost | 0.961 ± 0.017 | 0.953 ± 0.030 | 0.944 |
+| Random Forest | 0.957 ± 0.021 | 0.944 ± 0.043 | 0.944 |
+| Naive Bayes | 0.938 ± 0.018 | 0.900 ± 0.047 | 0.932 |
+| Decision Tree | 0.938 ± 0.023 | 0.924 ± 0.043 | 0.913 |
+
+Always answering "benign" would score 0.627. The 98% in the notebook name is Logistic Regression on a single split of 114 rows.
 
 ---
 
@@ -96,7 +114,7 @@ No automated test suite is included; verify results directly in the notebooks:
 
 - **Classification reports** with precision, recall, and F1-score for Malignant (1) and Benign (0) classes.
 - **Confusion matrices** rendered as Seaborn heatmaps.
-- **Accuracy comparison** - the ensemble notebook reports 98% accuracy with 0.98 macro avg across both classes.
+- **Cross-validation table** - mean and spread for all seven models in `breast-cancer-classification-98.ipynb`.
 
 ---
 
